@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ff9eb5, #ffc0cb);
+        overflow: hidden;
+    }
+
+    .container {
+        text-align: center;
+        background: rgba(255, 255, 255, 0.25);
+        padding: 40px;
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+        color: white;
+        font-size: 42px;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        color: white;
+        font-weight: normal;
+        margin-bottom: 30px;
+    }
+
+    .buttons {
+        position: relative;
+        width: 300px;
+        height: 120px;
+        margin: auto;
+    }
+
+    button {
+        border: none;
+        padding: 12px 28px;
+        font-size: 18px;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: transform 0.2s;
+        position: absolute;
+    }
+
+    #yesBtn {
+        left: 40px;
+        top: 40px;
+        background: white;
+        color: #ff4d6d;
+    }
+
+    #yesBtn:hover {
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        left: 170px;
+        top: 40px;
+        background: #ff4d6d;
+        color: white;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Will you be my Valentine? 💖</h1>
+    <h2>From senuda to la baba 😘💝</h2>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+
+    let x = noBtn.offsetLeft;
+    let y = noBtn.offsetTop;
+
+    document.addEventListener("mousemove", (e) => {
+        const rect = noBtn.getBoundingClientRect();
+
+        const btnCenterX = rect.left + rect.width / 2;
+        const btnCenterY = rect.top + rect.height / 2;
+
+        const dx = e.clientX - btnCenterX;
+        const dy = e.clientY - btnCenterY;
+
+        const distance = Math.hypot(dx, dy);
+
+        if (distance < 120) {
+            const moveStrength = 18;
+
+            x -= (dx / distance) * moveStrength;
+            y -= (dy / distance) * moveStrength;
+
+            const maxX = window.innerWidth - rect.width;
+            const maxY = window.innerHeight - rect.height;
+
+            x = Math.max(0, Math.min(x, maxX));
+            y = Math.max(0, Math.min(y, maxY));
+
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        }
+    });
+
+    document.getElementById("yesBtn").onclick = () => {
+        alert("Yayyyyy!! 💕🥰");
+    };
+</script>
+
+</body>
+</html>
